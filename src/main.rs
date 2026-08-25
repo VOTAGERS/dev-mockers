@@ -22,7 +22,7 @@ fn main() {
         "Data Processor",
         "File Manager",
         "System Monitor",
-        "gRPC Mock Generator (Go)",
+        // "gRPC Mock Generator (Go)",
         "Go gRPC Mock Project",
         "Rust gRPC Mock Project",
         "Exit",
@@ -39,10 +39,9 @@ fn main() {
         0 => templates::data_processor::run(),
         1 => templates::file_manager::run(),
         2 => templates::system_monitor::run(),
-        3 => templates::grpc_mock_gen::run(),
-        4 => templates::go_grpc_mock::run(),
-        5 => templates::rust_grpc_mock::run(),
-        6 => println!("Exiting..."),
+        3 => templates::go_grpc_mock::run(),
+        4 => templates::rust_grpc_mock::run(),
+        5 => println!("Exiting..."),
         _ => unreachable!(),
     }
 }

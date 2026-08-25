@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package {service_lower};
+
+option go_package = "{project_name}/proto";
+
+service {service_pascal}Service {
+    rpc Create (Create{service_pascal}Request) returns (Create{service_pascal}Response);
+    rpc Get (Get{service_pascal}Request) returns (Get{service_pascal}Response);
+    rpc Update (Update{service_pascal}Request) returns (Update{service_pascal}Response);
+    rpc Delete (Delete{service_pascal}Request) returns (Delete{service_pascal}Response);
+    rpc List (List{service_pascal}Request) returns (List{service_pascal}Response);
+}
+
+message {service_pascal} {
+    string id = 1;
+    string name = 2;
+}
+
+message Create{service_pascal}Request {
+    string name = 1;
+}
+
+message Create{service_pascal}Response {
+    {service_pascal} data = 1;
+}
+
+message Get{service_pascal}Request {
+    string id = 1;
+}
+
+message Get{service_pascal}Response {
+    {service_pascal} data = 1;
+}
+
+message Update{service_pascal}Request {
+    string id = 1;
+    string name = 2;
+}
+
+message Update{service_pascal}Response {
+    {service_pascal} data = 1;
+}
+
+message Delete{service_pascal}Request {
+    string id = 1;
+}
+
+message Delete{service_pascal}Response {
+    bool success = 1;
+}
+
+message List{service_pascal}Request {
+}
+
+message List{service_pascal}Response {
+    repeated {service_pascal} items = 1;
+}

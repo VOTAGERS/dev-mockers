@@ -53,20 +53,17 @@ Use the **Up/Down arrow keys** to select a template and press **Enter** to execu
 
 ### Available Tools
 
-1.  **gRPC Mock Generator (Go)**
-    - Prompts for Service Name and Package Name.
-    - Generates a `mock_<service>_server.go` file in the current directory.
 
-2.  **go gRPC Mock Project**
+1.  **go gRPC Mock Project**
     - Prompts for Project Name, Service Name, and Target Directory.
     - Initializes a full go mod project at the specified path.
 
-3.  **Rust gRPC Mock Project**
+2.  **Rust gRPC Mock Project**
     - Prompts for Project Name, Service Name, and Target Directory.
     - Initializes a full Cargo project at the specified path.
     - Includes `Cargo.toml` with dependencies, `build.rs` for proto compilation, and a full CRUD mock implementation in `src/main.rs`.
 
-4.  **Utility Templates (Coming Soon)**
+3.  **Utility Templates (Coming Soon)**
     - **Data Processor**: Simple template for data input and processing.
     - **File Manager**: basic file operations (List, Create, Delete).
     - **System Monitor VPS**: Placeholder for VPS system health checks.
