@@ -15,11 +15,12 @@ pub fn find_laravel_cli() -> Option<OsString> {
         return Some(OsString::from("laravel"));
     }
 
-    if let Some(home) = std::env::var_os("HOME") {
-        let fallback = PathBuf::from(home)
-            .join(".laravel")
-            .join("bin")
-            .join("laravel");
+    if let Some(home) = home_dir() {
+        let fallback = home.join(".laravel").join("bin").join(if cfg!(windows) {
+            "laravel.exe"
+        } else {
+            "laravel"
+        });
         if fallback.is_file() && is_laravel_cli(fallback.as_os_str()) {
             return Some(fallback.into_os_string());
         }
@@ -28,6 +29,21 @@ pub fn find_laravel_cli() -> Option<OsString> {
     None
 }
 
+#[cfg(windows)]
+pub fn install_laravel_cli() -> bool {
+    println!("Laravel CLI not found; installing via https://laravel.com/install.ps1");
+
+    let status = Command::new("powershell")
+        .arg("-ExecutionPolicy")
+        .arg("Bypass")
+        .arg("-Command")
+        .arg("irm https://laravel.com/install.ps1 | iex")
+        .status();
+
+    matches!(status, Ok(s) if s.success())
+}
+
+#[cfg(not(windows))]
 pub fn install_laravel_cli() -> bool {
     println!("Laravel CLI not found; installing via https://laravel.com/install.sh");
 
@@ -37,6 +53,22 @@ pub fn install_laravel_cli() -> bool {
         .status();
 
     matches!(status, Ok(s) if s.success())
+}
+
+fn home_dir() -> Option<PathBuf> {
+    if let Some(home) = std::env::var_os("HOME") {
+        return Some(PathBuf::from(home));
+    }
+
+    if let Some(home) = std::env::var_os("USERPROFILE") {
+        return Some(PathBuf::from(home));
+    }
+
+    let drive = std::env::var_os("HOMEDRIVE")?;
+    let path = std::env::var_os("HOMEPATH")?;
+    let mut home = PathBuf::from(drive);
+    home.push(path);
+    Some(home)
 }
 
 pub fn is_laravel_cli(laravel: &OsStr) -> bool {
@@ -67,6 +99,11 @@ pub fn ensure_tool_with_args(tool: &str, args: &[&str]) -> bool {
 pub fn resolve_laravel_cli() -> Option<OsString> {
     match find_laravel_cli() {
         Some(laravel) => Some(laravel),
-        None => install_laravel_cli().then(find_laravel_cli).flatten(),
+        None => {
+            if std::env::var_os("LARAVEL_NO_AUTO_INSTALL").is_some() {
+                return None;
+            }
+            install_laravel_cli().then(find_laravel_cli).flatten()
+        }
     }
 }

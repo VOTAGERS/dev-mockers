@@ -17,6 +17,17 @@ This is Votagers-cli experimentals is an interactive CLI tool built in Rust that
 - **Protobuf Compiler**: Required for generating gRPC projects.
   - Linux: `sudo apt install -y protobuf-compiler`
   - macOS: `brew install protobuf`
+  - Windows: `winget install protobuf` (or `choco install protoc`)
+
+### Platforms
+
+Laravel Rust / Laravel Go templates are not Linux-only; this tool builds on Linux, macOS, and Windows.
+
+- **Laravel CLI**: auto-installed if missing — `curl -fsSL https://laravel.com/install.sh | sh` on macOS/Linux, `powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"` on Windows; installed to `~/.laravel/bin` (`%USERPROFILE%\.laravel\bin` on Windows); `laravel` must start with `Laravel CLI`.
+- **Laravel Rust**: needs Rust >= 1.99, Node.js, Git. On Windows, install Rust via rustup with the MSVC toolchain (Visual Studio Build Tools). **Laravel Go**: needs Go >= 1.27, Node.js, Git.
+- **`LARAVEL_BIN`**: point to your `laravel`/`laravel.exe` binary.
+- **`LARAVEL_NO_AUTO_INSTALL=1`**: disable automatic CLI installation.
+- **Private / air-gapped servers**: auto-install and `laravel new` need outbound access (laravel.com, npm registry, crates.io / Go module proxies) unless caches/mirrors are primed. Pre-install the CLI and set `LARAVEL_BIN` + `LARAVEL_NO_AUTO_INSTALL=1`. Building this tool itself needs Rust; `cargo build --release` (or `cargo install --path .`); for offline builds, vendor dependencies / `cargo build --offline` (`Cargo.lock` is checked in).
 
 ## 🛠️ Installation
 
