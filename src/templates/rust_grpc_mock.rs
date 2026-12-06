@@ -1,11 +1,11 @@
 use dialoguer::{Input, theme::ColorfulTheme};
 use std::fs;
-use std::process::Command;
 use std::path::PathBuf;
+use std::process::Command;
 
 pub fn run() {
     println!("--- Rust gRPC Mock Project Generator (Unary CRUD) ---");
-    
+
     let project_name: String = Input::with_theme(&ColorfulTheme::default())
         .with_prompt("Project Name")
         .default("grpc-mock-service".to_string())
@@ -42,7 +42,6 @@ pub fn run() {
         }
         _ => {
             println!("Failed to initialize cargo project.");
-            return;
         }
     }
 }
@@ -54,7 +53,7 @@ fn setup_project_contents(path: &PathBuf, project_name: &str, service_name: &str
     // 2. Update Cargo.toml
     let cargo_toml_path = path.join("Cargo.toml");
     let cargo_toml_content = format!(
-r#"[package]
+        r#"[package]
 name = "{project_name}"
 version = "0.1.0"
 edition = "2021"
@@ -66,15 +65,16 @@ tokio = {{ version = "1.0", features = ["full"] }}
 
 [build-dependencies]
 tonic-build = "0.10"
-"#);
+"#
+    );
     fs::write(cargo_toml_path, cargo_toml_content).expect("Failed to write Cargo.toml");
 
     // 3. Create proto directory and file
     let proto_dir = path.join("proto");
     fs::create_dir_all(&proto_dir).expect("Failed to create proto directory");
-    
+
     let proto_content = format!(
-r#"syntax = "proto3";
+        r#"syntax = "proto3";
 package {service_lower};
 
 service {service_pascal}Service {{
@@ -129,21 +129,28 @@ message List{service_pascal}Request {{
 message List{service_pascal}Response {{
     repeated {service_pascal} items = 1;
 }}
-"#);
-    fs::write(proto_dir.join(format!("{}.proto", service_lower)), proto_content).expect("Failed to write proto file");
+"#
+    );
+    fs::write(
+        proto_dir.join(format!("{}.proto", service_lower)),
+        proto_content,
+    )
+    .expect("Failed to write proto file");
 
     // 4. Create build.rs
     let build_rs_content = format!(
-r#"fn main() -> Result<(), Box<dyn std::error::Error>> {{
+        r#"fn main() -> Result<(), Box<dyn std::error::Error>> {{
     tonic_build::compile_protos("proto/{}.proto")?;
     Ok(())
 }}
-"#, service_lower);
+"#,
+        service_lower
+    );
     fs::write(path.join("build.rs"), build_rs_content).expect("Failed to write build.rs");
 
     // 5. Update src/main.rs
     let main_rs_content = format!(
-r#"use tonic::{{transport::Server, Request, Response, Status}};
+        r#"use tonic::{{transport::Server, Request, Response, Status}};
 use {service_lower}::{service_lower}_server::{{{service_pascal}Service, {service_pascal}ServiceServer}};
 use {service_lower}::{{{service_pascal}, Create{service_pascal}Request, Create{service_pascal}Response, 
     Get{service_pascal}Request, Get{service_pascal}Response, 
@@ -226,10 +233,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {{
 
     Ok(())
 }}
-"#);
+"#
+    );
     fs::write(path.join("src/main.rs"), main_rs_content).expect("Failed to write src/main.rs");
 
-    println!("\nProject '{}' with {}Service created successfully!", project_name, service_name);
+    println!(
+        "\nProject '{}' with {}Service created successfully!",
+        project_name, service_name
+    );
     println!("Includes Unary CRUD methods: Create, Get, Update, Delete, List");
     println!("To run: cd {:?} && cargo run", path);
 }

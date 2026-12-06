@@ -1,11 +1,11 @@
 use dialoguer::{Input, theme::ColorfulTheme};
 use std::fs;
-use std::process::Command;
 use std::path::PathBuf;
+use std::process::Command;
 
 pub fn run() {
     println!("--- Go gRPC Mock Project Generator (Unary CRUD) ---");
-    
+
     let project_name: String = Input::with_theme(&ColorfulTheme::default())
         .with_prompt("Project Name")
         .default("go-grpc-mock-service".to_string())
@@ -23,7 +23,6 @@ pub fn run() {
         .default("../".to_string())
         .interact_text()
         .unwrap();
-
 
     let mut path = PathBuf::from(target_path);
     path.push(&project_name);
@@ -68,7 +67,11 @@ fn setup_project_contents(path: &PathBuf, project_name: &str, service_name: &str
         .replace("{service_lower}", &service_lower)
         .replace("{project_name}", project_name)
         .replace("{service_pascal}", service_pascal);
-    fs::write(proto_dir.join(format!("{}.proto", service_lower)), proto_content).expect("Failed to write proto file");
+    fs::write(
+        proto_dir.join(format!("{}.proto", service_lower)),
+        proto_content,
+    )
+    .expect("Failed to write proto file");
 
     // 2. Create main.go
     let main_go_content = include_str!("go_grpc_mock/main.go")
@@ -77,8 +80,8 @@ fn setup_project_contents(path: &PathBuf, project_name: &str, service_name: &str
     fs::write(path.join("main.go"), main_go_content).expect("Failed to write main.go");
 
     // 3. Create Makefile
-    let makefile_content = include_str!("go_grpc_mock/Makefile")
-        .replace("{service_lower}", &service_lower);
+    let makefile_content =
+        include_str!("go_grpc_mock/Makefile").replace("{service_lower}", &service_lower);
     fs::write(path.join("Makefile"), makefile_content).expect("Failed to write Makefile");
 
     // 4. Create README.md
@@ -87,7 +90,13 @@ fn setup_project_contents(path: &PathBuf, project_name: &str, service_name: &str
         .replace("{service_pascal}", service_pascal);
     fs::write(path.join("README.md"), readme_content).expect("Failed to write README.md");
 
-    println!("\nProject '{}' with {}Service created successfully!", project_name, service_name);
+    println!(
+        "\nProject '{}' with {}Service created successfully!",
+        project_name, service_name
+    );
     println!("Includes Unary CRUD methods: Create, Get, Update, Delete, List");
-    println!("To run: cd {:?} && make proto && make tidy && make run", path);
+    println!(
+        "To run: cd {:?} && make proto && make tidy && make run",
+        path
+    );
 }

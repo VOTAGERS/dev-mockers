@@ -19,12 +19,10 @@ fn main() {
     println!("{}", cyan.apply_to(ASCII_ART));
 
     let selections = &[
-        "Data Processor",
-        "File Manager",
-        "System Monitor",
-        // "gRPC Mock Generator (Go)",
-        "Go gRPC Mock Project",
-        "Rust gRPC Mock Project",
+        "1. Go gRPC Mock Project",
+        "2. Rust gRPC Mock Project",
+        "3. Laravel Rust Project",
+        "4. Laravel Go Project",
         "Exit",
     ];
 
@@ -36,12 +34,11 @@ fn main() {
         .unwrap();
 
     match selection {
-        0 => templates::data_processor::run(),
-        1 => templates::file_manager::run(),
-        2 => templates::system_monitor::run(),
-        3 => templates::go_grpc_mock::run(),
-        4 => templates::rust_grpc_mock::run(),
-        5 => println!("Exiting..."),
+        0 => templates::go_grpc_mock::run(),
+        1 => templates::rust_grpc_mock::run(),
+        2 => templates::laravel_rust::run(),
+        3 => templates::laravel_go::run(),
+        4 => println!("Exiting..."),
         _ => unreachable!(),
     }
 }

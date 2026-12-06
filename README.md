@@ -8,7 +8,8 @@ This is Votagers-cli experimentals is an interactive CLI tool built in Rust that
 - **gRPC Mock Generator (Go)**: Generate single-file Go gRPC mock stubs.
 - **go gRPC Mock Project**: Generate a complete project mocks gRPC service.
 - **Rust gRPC Mock Project**: Bootstrap a complete Rust gRPC service with full Unary CRUD (Create, Get, Update, Delete, List) capabilities using `tonic`.
-- **Utility Templates**: Includes templates for data processing, file management, and system monitoring.
+- **Laravel Rust Project**: Generate a Laravel for Rust application by wrapping the Laravel CLI `laravel new <name> --rust` (non-interactive), default project name `votagers-engineering-tools`.
+- **Laravel Go Project**: Generate a Laravel for Go application by wrapping the Laravel CLI `laravel new <name> --go` (non-interactive), default project name `votagers-engineering-tools`.
 
 ## 📋 Prerequisites
 
@@ -63,11 +64,15 @@ Use the **Up/Down arrow keys** to select a template and press **Enter** to execu
     - Initializes a full Cargo project at the specified path.
     - Includes `Cargo.toml` with dependencies, `build.rs` for proto compilation, and a full CRUD mock implementation in `src/main.rs`.
 
-3.  **Utility Templates (Coming Soon)**
-    - **Data Processor**: Simple template for data input and processing.
-    - **File Manager**: basic file operations (List, Create, Delete).
-    - **System Monitor VPS**: Placeholder for VPS system health checks.
-    - **Profiler System** : tuning up votagers servers memory system with automation profiling memory  
+3.  **Laravel Rust Project**
+    - Prompts for Project Name (default `votagers-engineering-tools`) and Target Directory.
+    - Generates a Laravel for Rust application by wrapping `laravel new <name> --rust` (non-interactive).
+    - Installs the Laravel CLI automatically if it is missing (`curl -fsSL https://laravel.com/install.sh | sh`).
+
+4.  **Laravel Go Project**
+    - Prompts for Project Name (default `votagers-engineering-tools`) and Target Directory.
+    - Generates a Laravel for Go application by wrapping `laravel new <name> --go` (non-interactive).
+    - Needs Go >= 1.27, Node.js, Git; Laravel CLI auto-installs if missing.
 
 ## 🛠️ Development
 
